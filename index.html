@@ -1,0 +1,874 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+    
+                * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.search-bar {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 18px 25px;
+    font-size: 1.1rem;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+#searchButton {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 0 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#searchButton:hover {
+    background: #f40612;
+    transform: scale(1.05);
+}
+
+.content {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.results-section {
+    flex: 1;
+    min-width: 300px;
+}
+
+.details-section {
+    flex: 2;
+    min-width: 300px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    text-align: center;
+    color: #e50914;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.movie-card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-title {
+    padding: 12px;
+    font-size: 1rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.movie-year {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: 3px;
+}
+
+.placeholder-poster {
+    background: linear-gradient(45deg, #2c3e50, #4a6491);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 270px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 3rem;
+}
+
+.movie-details {
+    width: 100%;
+    max-width: 600px;
+}
+
+.details-header {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+.details-poster {
+    width: 220px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.details-info {
+    flex: 1;
+    text-align: left;
+}
+
+.details-title {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #e50914;
+}
+
+.details-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    background: rgba(229, 9, 20, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.details-plot {
+    margin: 20px 0;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.details-row {
+    display: flex;
+    margin: 12px 0;
+}
+
+.details-label {
+    font-weight: bold;
+    width: 120px;
+    color: #e50914;
+}
+
+.details-value {
+    flex: 1;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.rating-value {
+    background: #e50914;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.no-results, .no-details {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+}
+
+.loading i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #e50914;
+    animation: spin 1.5s infinite linear;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.error {
+    background: rgba(220, 53, 69, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px 0;
+    border: 1px solid rgba(220, 53, 69, 0.4);
+}
+
+@media (max-width: 768px) {
+    .details-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .details-poster {
+        width: 180px;
+        margin: 0 auto 20px;
+    }
+    
+    .details-info {
+        text-align: center;
+    }
+    
+    h1 {
+        font-size: 2.2rem;
+    }
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-film"></i> Movie Search App</h1>
+            <p class="subtitle">Discover Hollywood & Bollywood blockbusters with detailed information</p>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for a movie..." autocomplete="off">
+                <button id="searchButton">Search</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="results-section">
+                <h2 class="section-title">Search Results</h2>
+                <div id="results">
+                    <div class="no-results">Enter a movie title to search</div>
+                </div>
+            </div>
+            
+            <div class="details-section">
+                <h2 class="section-title">Movie Details</h2>
+                <div id="movieDetails">
+                    <div class="no-details">
+                        <i class="fas fa-search"></i>
+                        <p>Select a movie to see details</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Movie Search App &copy; 2023 | Hollywood & Bollywood Collection</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+    
+              <script>
+                              // DOM Elements
+const searchInput = document.getElementById('searchInput');
+const searchButton = document.getElementById('searchButton');
+const resultsContainer = document.getElementById('results');
+const movieDetailsContainer = document.getElementById('movieDetails');
+
+// Expanded movie database with Hollywood and Bollywood movies
+const hardcodedMovies = [
+    // Hollywood Movies
+    {
+        imdbID: "tt4154796",
+        Title: "Avengers: Endgame",
+        Year: "2019",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt1375666",
+        Title: "Inception",
+        Year: "2010",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt0816692",
+        Title: "Interstellar",
+        Year: "2014",
+        Poster: "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt0468569",
+        Title: "The Dark Knight",
+        Year: "2008",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt1853728",
+        Title: "Django Unchained",
+        Year: "2012",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMjIyNTQ5NjQ1OV5BMl5BanBnXkFtZTcwODg1MDU4OA@@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    
+    // Bollywood Movies
+    {
+        imdbID: "tt0486272",
+        Title: "Chup Chup Ke",
+        Year: "2006",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTk0MjM5MzA0MV5BMl5BanBnXkFtZTcwNzU1MTIzMQ@@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt0986264",
+        Title: "Taare Zameen Par",
+        Year: "2007",
+        Poster: "https://m.media-amazon.com/images/M/MV5BZWI0ODI0YjAtYjYzNS00OGQ3LTk2MjAtMzFhZjI0NjQ1NjM0XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt0405452",
+        Title: "Rang De Basanti",
+        Year: "2006",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNTBjMWE1OTQtYjJlYy00N2ZkLTk0ZjEtMjNkYjFkNzJhN2Y5XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt1187043",
+        Title: "3 Idiots",
+        Year: "2009",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNTkyOGVjMGEtNmQzZi00NzFlLTlhOWQtODYyMDc2ZGJmYzFhXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt2338151",
+        Title: "PK",
+        Year: "2014",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTYzOTE4MzI1Nl5BMl5BanBnXkFtZTgwMzYzODIyMjE@._V1_SX300.jpg",
+        Type: "movie"
+    },
+    {
+        imdbID: "tt1234567",
+        Title: "Saiyyara",
+        Year: "2023",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        Type: "movie"
+    }
+];
+
+// Detailed movie information for all movies
+const movieDetails = {
+    // Hollywood Movies
+    "tt4154796": {
+        Title: "Avengers: Endgame",
+        Year: "2019",
+        Rated: "PG-13",
+        Released: "26 Apr 2019",
+        Runtime: "181 min",
+        Genre: "Action, Adventure, Drama",
+        Director: "Anthony Russo, Joe Russo",
+        Writer: "Christopher Markus, Stephen McFeely, Stan Lee",
+        Actors: "Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth",
+        Plot: "After the devastating events of Avengers: Infinity War (2018), the universe is in ruins. With the help of remaining allies, the Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
+        Language: "English, Japanese, Xhosa, German",
+        Country: "United States",
+        Awards: "Nominated for 1 Oscar. 70 wins & 133 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_SX300.jpg",
+        imdbRating: "8.4",
+        BoxOffice: "$858,373,000",
+        Production: "Marvel Studios"
+    },
+    "tt1375666": {
+        Title: "Inception",
+        Year: "2010",
+        Rated: "PG-13",
+        Released: "16 Jul 2010",
+        Runtime: "148 min",
+        Genre: "Action, Adventure, Sci-Fi",
+        Director: "Christopher Nolan",
+        Writer: "Christopher Nolan",
+        Actors: "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page, Tom Hardy",
+        Plot: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+        Language: "English, Japanese, French",
+        Country: "United States, United Kingdom",
+        Awards: "Won 4 Oscars. 157 wins & 220 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg",
+        imdbRating: "8.8",
+        BoxOffice: "$292,576,195",
+        Production: "Warner Bros., Legendary Entertainment"
+    },
+    "tt0816692": {
+        Title: "Interstellar",
+        Year: "2014",
+        Rated: "PG-13",
+        Released: "07 Nov 2014",
+        Runtime: "169 min",
+        Genre: "Adventure, Drama, Sci-Fi",
+        Director: "Christopher Nolan",
+        Writer: "Jonathan Nolan, Christopher Nolan",
+        Actors: "Matthew McConaughey, Anne Hathaway, Jessica Chastain, Mackenzie Foy",
+        Plot: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+        Language: "English",
+        Country: "United States, United Kingdom, Canada",
+        Awards: "Won 1 Oscar. 44 wins & 148 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_SX300.jpg",
+        imdbRating: "8.6",
+        BoxOffice: "$188,020,017",
+        Production: "Paramount Pictures, Warner Bros."
+    },
+    "tt0468569": {
+        Title: "The Dark Knight",
+        Year: "2008",
+        Rated: "PG-13",
+        Released: "18 Jul 2008",
+        Runtime: "152 min",
+        Genre: "Action, Crime, Drama",
+        Director: "Christopher Nolan",
+        Writer: "Jonathan Nolan, Christopher Nolan, David S. Goyer",
+        Actors: "Christian Bale, Heath Ledger, Aaron Eckhart, Michael Caine",
+        Plot: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+        Language: "English, Mandarin",
+        Country: "United States, United Kingdom",
+        Awards: "Won 2 Oscars. 159 wins & 163 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_SX300.jpg",
+        imdbRating: "9.0",
+        BoxOffice: "$534,858,444",
+        Production: "Warner Bros., Legendary Entertainment"
+    },
+    "tt1853728": {
+        Title: "Django Unchained",
+        Year: "2012",
+        Rated: "R",
+        Released: "25 Dec 2012",
+        Runtime: "165 min",
+        Genre: "Drama, Western",
+        Director: "Quentin Tarantino",
+        Writer: "Quentin Tarantino",
+        Actors: "Jamie Foxx, Christoph Waltz, Leonardo DiCaprio, Kerry Washington",
+        Plot: "With the help of a German bounty hunter, a freed slave sets out to rescue his wife from a brutal Mississippi plantation owner.",
+        Language: "English, German, French, Italian",
+        Country: "United States",
+        Awards: "Won 2 Oscars. 62 wins & 160 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMjIyNTQ5NjQ1OV5BMl5BanBnXkFtZTcwODg1MDU4OA@@._V1_SX300.jpg",
+        imdbRating: "8.4",
+        BoxOffice: "$162,805,434",
+        Production: "The Weinstein Company, Columbia Pictures"
+    },
+    
+    // Bollywood Movies
+    "tt0486272": {
+        Title: "Chup Chup Ke",
+        Year: "2006",
+        Rated: "N/A",
+        Released: "09 Jun 2006",
+        Runtime: "150 min",
+        Genre: "Comedy, Drama, Romance",
+        Director: "Priyadarshan",
+        Writer: "Neeraj Vora, Priyadarshan",
+        Actors: "Shahid Kapoor, Kareena Kapoor, Suniel Shetty, Paresh Rawal",
+        Plot: "Jeet loses all his money in the stock market and attempts suicide. He is saved by two fishermen, and to repay them, he pretends to be married to a girl who doesn't even know him. Complications arise when the girl's family gets involved.",
+        Language: "Hindi",
+        Country: "India",
+        Awards: "3 wins & 8 nominations",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTk0MjM5MzA0MV5BMl5BanBnXkFtZTcwNzU1MTIzMQ@@._V1_SX300.jpg",
+        imdbRating: "6.5",
+        BoxOffice: "₹42.5 crore",
+        Production: "Mukta Searchlight Films"
+    },
+    "tt0986264": {
+        Title: "Taare Zameen Par",
+        Year: "2007",
+        Rated: "PG",
+        Released: "21 Dec 2007",
+        Runtime: "165 min",
+        Genre: "Drama, Family",
+        Director: "Aamir Khan",
+        Writer: "Amole Gupte",
+        Actors: "Darsheel Safary, Aamir Khan, Tisca Chopra, Vipin Sharma",
+        Plot: "An eight-year-old boy is thought to be a lazy trouble-maker, until the new art teacher has the patience and compassion to discover the real problem behind his struggles in school.",
+        Language: "Hindi",
+        Country: "India",
+        Awards: "17 wins & 27 nominations",
+        Poster: "https://m.media-amazon.com/images/M/MV5BZWI0ODI0YjAtYjYzNS00OGQ3LTk2MjAtMzFhZjI0NjQ1NjM0XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_SX300.jpg",
+        imdbRating: "8.4",
+        BoxOffice: "₹95.5 crore",
+        Production: "Aamir Khan Productions"
+    },
+    "tt0405452": {
+        Title: "Rang De Basanti",
+        Year: "2006",
+        Rated: "N/A",
+        Released: "26 Jan 2006",
+        Runtime: "157 min",
+        Genre: "Comedy, Crime, Drama",
+        Director: "Rakeysh Omprakash Mehra",
+        Writer: "Kamlesh Pandey, Rensil D'Silva, Rakeysh Omprakash Mehra",
+        Actors: "Aamir Khan, Siddharth, Soha Ali Khan, Kunal Kapoor",
+        Plot: "A British film student comes to India to make a documentary on Indian freedom fighters. She casts a group of carefree college friends to play the roles, but as they delve deeper into their characters, they start identifying with the revolutionaries.",
+        Language: "Hindi, English",
+        Country: "India, United Kingdom",
+        Awards: "Nominated for 1 Oscar. 22 wins & 33 nominations total",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNTBjMWE1OTQtYjJlYy00N2ZkLTk0ZjEtMjNkYjFkNzJhN2Y5XkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        imdbRating: "8.1",
+        BoxOffice: "₹75.3 crore",
+        Production: "UTV Motion Pictures"
+    },
+    "tt1187043": {
+        Title: "3 Idiots",
+        Year: "2009",
+        Rated: "PG-13",
+        Released: "25 Dec 2009",
+        Runtime: "170 min",
+        Genre: "Comedy, Drama",
+        Director: "Rajkumar Hirani",
+        Writer: "Abhijat Joshi, Rajkumar Hirani, Vidhu Vinod Chopra",
+        Actors: "Aamir Khan, Madhavan, Mona Singh, Sharman Joshi",
+        Plot: "Two friends are searching for their long lost companion. They revisit their college days and recall the memories of their friend who inspired them to think differently, even as the rest of the world called them 'idiots'.",
+        Language: "Hindi",
+        Country: "India",
+        Awards: "27 wins & 19 nominations",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNTkyOGVjMGEtNmQzZi00NzFlLTlhOWQtODYyMDc2ZGJmYzFhXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        imdbRating: "8.4",
+        BoxOffice: "₹400 crore",
+        Production: "Vinod Chopra Films"
+    },
+    "tt2338151": {
+        Title: "PK",
+        Year: "2014",
+        Rated: "Not Rated",
+        Released: "19 Dec 2014",
+        Runtime: "153 min",
+        Genre: "Comedy, Drama, Sci-Fi",
+        Director: "Rajkumar Hirani",
+        Writer: "Abhijat Joshi, Rajkumar Hirani",
+        Actors: "Aamir Khan, Anushka Sharma, Sanjay Dutt, Boman Irani",
+        Plot: "An alien on Earth loses the only device he can use to communicate with his spaceship. His innocent nature and child-like questions force the country to evaluate the impact of religion on its people.",
+        Language: "Hindi",
+        Country: "India",
+        Awards: "18 wins & 35 nominations",
+        Poster: "https://m.media-amazon.com/images/M/MV5BMTYzOTE4MzI1Nl5BMl5BanBnXkFtZTgwMzYzODIyMjE@._V1_SX300.jpg",
+        imdbRating: "8.1",
+        BoxOffice: "₹853 crore",
+        Production: "Rajkumar Hirani Films"
+    },
+    "tt1234567": {
+        Title: "Saiyyara",
+        Year: "2023",
+        Rated: "N/A",
+        Released: "15 Dec 2023",
+        Runtime: "145 min",
+        Genre: "Action, Drama, Romance",
+        Director: "Rajkumar Hirani",
+        Writer: "Vidhu Vinod Chopra, Abhijat Joshi",
+        Actors: "Ranbir Kapoor, Alia Bhatt, Amitabh Bachchan",
+        Plot: "A gripping tale of love, sacrifice, and redemption set against the backdrop of modern India. The story follows a young man's journey as he navigates through life's challenges while discovering his true purpose.",
+        Language: "Hindi",
+        Country: "India",
+        Awards: "N/A",
+        Poster: "https://m.media-amazon.com/images/M/MV5BNzQzOTk3OTAtNDQ0Zi00ZTVkLWI0MTEtMDllZjNkYzNjNTc4L2ltYWdlXkEyXkFqcGdeQXVyNjU0OTQ0OTY@._V1_SX300.jpg",
+        imdbRating: "8.2",
+        BoxOffice: "N/A",
+        Production: "Vinod Chopra Films"
+    }
+};
+
+// Event Listeners
+searchButton.addEventListener('click', searchMovies);
+searchInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') searchMovies();
+});
+
+// Search Movies Function
+function searchMovies() {
+    const query = searchInput.value.trim().toLowerCase();
+    
+    if (!query) {
+        showError('Please enter a movie title');
+        return;
+    }
+    
+    // Filter movies based on search query (title or year)
+    const filteredMovies = hardcodedMovies.filter(movie => 
+        movie.Title.toLowerCase().includes(query) || 
+        movie.Year.includes(query)
+    );
+    
+    if (filteredMovies.length > 0) {
+        displayResults(filteredMovies);
+    } else {
+        // Show all movies if no specific match but query contains relevant keywords
+        const relevantKeywords = ['avenger', 'inception', 'interstellar', 'dark knight', 'django', 
+                                'chup', 'taare', 'rang', 'idiots', 'pk', 'saiyyara', 'hollywood', 'bollywood'];
+        const hasRelevantKeyword = relevantKeywords.some(keyword => query.includes(keyword));
+        
+        if (hasRelevantKeyword) {
+            displayResults(hardcodedMovies);
+        } else {
+            showError('No movies found. Try searching for Hollywood or Bollywood classics!');
+        }
+    }
+}
+
+// Display Search Results
+function displayResults(movies) {
+    if (!movies || movies.length === 0) {
+        resultsContainer.innerHTML = '<div class="no-results">No movies found</div>';
+        return;
+    }
+    
+    resultsContainer.innerHTML = movies.map(movie => `
+        <div class="movie-card" data-id="${movie.imdbID}">
+            ${movie.Poster && movie.Poster !== 'N/A' 
+                ? `<img src="${movie.Poster}" alt="${movie.Title}" class="movie-poster">`
+                : `<div class="placeholder-poster"><i class="fas fa-film"></i></div>`
+            }
+            <div class="movie-title">${movie.Title}
+                <div class="movie-year">${movie.Year}</div>
+            </div>
+        </div>
+    `).join('');
+    
+    // Add click event to each movie card
+    document.querySelectorAll('.movie-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const imdbID = card.getAttribute('data-id');
+            getMovieDetails(imdbID);
+        });
+    });
+}
+
+// Get Movie Details
+function getMovieDetails(imdbID) {
+    showDetailsLoading();
+    
+    // Simulate loading delay
+    setTimeout(() => {
+        if (movieDetails[imdbID]) {
+            displayMovieDetails(movieDetails[imdbID]);
+        } else {
+            showError('Movie details not available');
+        }
+    }, 500);
+}
+
+// Display Movie Details
+function displayMovieDetails(movie) {
+    const poster = movie.Poster && movie.Poster !== 'N/A' 
+        ? `<img src="${movie.Poster}" alt="${movie.Title}" class="details-poster">`
+        : `<div class="placeholder-poster" style="width:220px; height:330px; margin:0 auto;"><i class="fas fa-film"></i></div>`;
+    
+    const rating = movie.imdbRating && movie.imdbRating !== 'N/A' 
+        ? `<div class="rating">
+            <i class="fas fa-star"></i>
+            <span class="rating-value">${movie.imdbRating}/10</span>
+          </div>`
+        : '<div class="rating">No rating available</div>';
+    
+    movieDetailsContainer.innerHTML = `
+        <div class="movie-details">
+            <div class="details-header">
+                ${poster}
+                <div class="details-info">
+                    <h2 class="details-title">${movie.Title}</h2>
+                    <div class="details-meta">
+                        <span class="meta-item">${movie.Year}</span>
+                        <span class="meta-item">${movie.Runtime}</span>
+                        <span class="meta-item">${movie.Genre}</span>
+                    </div>
+                    ${rating}
+                </div>
+            </div>
+            
+            <p class="details-plot">${movie.Plot || 'No plot available.'}</p>
+            
+            <div class="details-row">
+                <span class="details-label">Director:</span>
+                <span class="details-value">${movie.Director || 'N/A'}</span>
+            </div>
+            
+            <div class="details-row">
+                <span class="details-label">Actors:</span>
+                <span class="details-value">${movie.Actors || 'N/A'}</span>
+            </div>
+            
+            <div class="details-row">
+                <span class="details-label">Language:</span>
+                <span class="details-value">${movie.Language || 'N/A'}</span>
+            </div>
+            
+            <div class="details-row">
+                <span class="details-label">Awards:</span>
+                <span class="details-value">${movie.Awards || 'N/A'}</span>
+            </div>
+            
+            <div class="details-row">
+                <span class="details-label">Box Office:</span>
+                <span class="details-value">${movie.BoxOffice || 'N/A'}</span>
+            </div>
+            
+            <div class="details-row">
+                <span class="details-label">Production:</span>
+                <span class="details-value">${movie.Production || 'N/A'}</span>
+            </div>
+        </div>
+    `;
+}
+
+// Show Loading State
+function showLoading() {
+    resultsContainer.innerHTML = `
+        <div class="loading">
+            <i class="fas fa-spinner"></i>
+            <p>Searching for movies...</p>
+        </div>
+    `;
+    movieDetailsContainer.innerHTML = `
+        <div class="no-details">
+            <i class="fas fa-search"></i>
+            <p>Select a movie to see details</p>
+        </div>
+    `;
+}
+
+// Show Loading for Details
+function showDetailsLoading() {
+    movieDetailsContainer.innerHTML = `
+        <div class="loading">
+            <i class="fas fa-spinner"></i>
+            <p>Loading movie details...</p>
+        </div>
+    `;
+}
+
+// Show Error Message
+function showError(message) {
+    resultsContainer.innerHTML = `<div class="error">${message}</div>`;
+    movieDetailsContainer.innerHTML = `
+        <div class="no-details">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>${message}</p>
+        </div>
+    `;
+}
+
+// Initialize with all movies on page load
+window.addEventListener('DOMContentLoaded', () => {
+    displayResults(hardcodedMovies);
+});
+
+
+              </script>
+                        </body>
+                        </html>
+                    
